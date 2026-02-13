@@ -23,7 +23,9 @@ body{
     padding:30px;
 }
 
-.active{ display:block; }
+.active{
+    display:block;
+}
 
 button{
     padding:12px 25px;
@@ -37,7 +39,9 @@ button{
     transition:0.3s;
 }
 
-button:hover{ transform:scale(1.1); }
+button:hover{
+    transform:scale(1.1);
+}
 
 #noBtn{
     position:absolute;
@@ -71,12 +75,14 @@ button:hover{ transform:scale(1.1); }
     to{ transform:translateY(-10vh); }
 }
 
+/* Tulip */
 .tulip{
     position:absolute;
     font-size:40px;
     cursor:pointer;
 }
 
+/* Capybara */
 .capy{
     font-size:80px;
 }
@@ -91,13 +97,6 @@ const app=document.getElementById("app");
 let score=0;
 let tulipScore=0;
 
-/* ===== SOUND SYSTEM (TANPA FILE TAMBAHAN) ===== */
-const clickSound = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3");
-const successSound = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3");
-
-function playClick(){ clickSound.currentTime=0; clickSound.play(); }
-function playSuccess(){ successSound.currentTime=0; successSound.play(); }
-
 /* Sakura Loop */
 setInterval(()=>{
     let s=document.createElement("div");
@@ -110,7 +109,6 @@ setInterval(()=>{
 
 /* Confetti */
 function pinkConfetti(){
-    playSuccess();
     confetti({
         particleCount:200,
         spread:100,
@@ -123,7 +121,7 @@ showPage(`
 <h1>Untuk Sayangku Vivi 💗</h1>
 <h2>Mau jadi Valentine aku? 🥺</h2>
 <button onclick="yes()">Iya 💕</button>
-<button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">Tidak 😝</button>
+<button id="noBtn" onclick="moveNo()">Tidak 😝</button>
 `);
 
 function showPage(content){
@@ -137,7 +135,6 @@ function moveNo(){
 }
 
 function yes(){
-    playClick();
     showPage(`
     <h2>Yey akhirnya kamu iyakan 😍💕</h2>
     <button onclick="openLetter()">Lanjut 💌</button>
@@ -145,7 +142,6 @@ function yes(){
 }
 
 function openLetter(){
-    playClick();
     showPage(`
     <h1>💌</h1>
     <button onclick="thankYou()">Buka Surat</button>
@@ -153,7 +149,6 @@ function openLetter(){
 }
 
 function thankYou(){
-    playClick();
     showPage(`
     <h2>Terimakasih udah mau jadi Valentine saya 💗</h2>
     <button onclick="loveGame()">Main Game 💕</button>
@@ -176,7 +171,6 @@ function loveGame(){
         love.style.animationDuration=(3+Math.random()*3)+"s";
 
         love.onclick=()=>{
-            playClick();
             love.remove();
             score++;
             document.getElementById("count").innerText=score+" / 10";
@@ -219,7 +213,6 @@ function tulipGame(){
         t.style.left=Math.random()*90+"%";
 
         t.onclick=()=>{
-            playClick();
             t.remove();
             tulipScore++;
             document.getElementById("tulipCount").innerText=tulipScore+" / 10";
@@ -250,7 +243,6 @@ function tulipGame(){
 
 /* CARD PAGE */
 function cardPage(){
-    playClick();
     showPage(`
     <div class="capy">🦫🌻🍓</div>
     <h2>
@@ -263,7 +255,6 @@ function cardPage(){
 }
 
 function finalPage(){
-    playClick();
     showPage(`
     <h2>Sayangku Vivi 💗</h2>
     <h3>Yuk main Roblox bareng malam ini 🎮</h3>
